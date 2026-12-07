@@ -52,6 +52,8 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
     .from('funding_opportunities')
     .select('*')
     .eq('id', id)
+    .eq('published', true)
+    .eq('data_verified', true)
     .single()
 
   const opp = data as FundingOpportunity | null
