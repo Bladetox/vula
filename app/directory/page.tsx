@@ -57,7 +57,8 @@ export default async function DirectoryPage({
     .from('funding_opportunities')
     .select('*')
     .eq('published', true)
-    .neq('status', 'closed')
+    .in('status', ['open', 'ongoing', 'seasonal', 'pilot'])
+    .or(`deadline.is.null,deadline.gte.${new Date().toISOString().slice(0, 10)}`)
     .order('title')
 
   if (opportunityIds !== null) {
