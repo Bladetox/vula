@@ -61,8 +61,10 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
 
   const daysLeft = opp.deadline ? getDaysLeft(opp.deadline) : null
   const isDeadlinePassed = daysLeft !== null && daysLeft < 0
-  const isClosed = opp.status === 'closed' || isDeadlinePassed
-  const status = isClosed ? STATUS_CONFIG['closed'] : (STATUS_CONFIG[opp.status] ?? STATUS_CONFIG['open'])
+  // Vula does not keep expired opportunities online, even when an old URL is opened directly.
+  if (opp.status === 'closed' || isDeadlinePassed) notFound()
+  const isClosed = false
+  const status = STATUS_CONFIG[opp.status] ?? STATUS_CONFIG['open']
 
   const hasApplyUrl = !!opp.apply_url
   const showSourceLink = opp.source_url && opp.apply_url && opp.source_url !== opp.apply_url
