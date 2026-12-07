@@ -108,6 +108,17 @@ Each opportunity should have:
 
 The website only displays published, data-verified opportunities. The card and detail page show the last verified date. The detail page displays `research_conflict_note` whenever it is populated.
 
+### Repository and Supabase migration sync
+
+The Git repository is the source of truth for schema changes. Do not make production schema changes directly in the Supabase SQL editor. Add a versioned SQL migration to `supabase/migrations/`, review it, and merge it to `main`. The GitHub Actions workflow `.github/workflows/supabase-migrations.yml` applies committed migrations to the linked production project after migration changes reach `main`.
+
+Configure these GitHub Actions repository secrets before relying on automatic deployment:
+- `SUPABASE_ACCESS_TOKEN`: a Supabase personal access token with access to the Vula project.
+- `SUPABASE_DB_PASSWORD`: the Vula database password.
+- `SUPABASE_PROJECT_ID`: `cafryjzkjrhvftklalas`.
+
+After every migration deployment, verify the Supabase migration history against the migration filenames in the repository. A successful GitHub commit alone does not prove that the remote database has applied the migration. Do not claim the two are synced until the migration version and resulting schema have been checked.
+
 ### 8. December 2026 official-source findings
 
 **SEDFA / OneSEDFA**
