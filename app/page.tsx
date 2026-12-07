@@ -9,6 +9,7 @@ export default async function HomePage() {
     .from('funding_opportunities')
     .select('*')
     .eq('published', true)
+    .eq('data_verified', true)
     .in('status', ['open', 'ongoing', 'seasonal', 'pilot'])
     .or(`deadline.is.null,deadline.gte.${new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Johannesburg' }).format(new Date())}`)
     .order('created_at', { ascending: false })
