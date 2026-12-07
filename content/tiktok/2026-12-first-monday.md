@@ -1,57 +1,63 @@
-# Vula TikTok: First Monday funding update
+# Vula TikTok: December funding update
 **Publish date:** 7 December 2026  
 **Target length:** 55–70 seconds  
-**Format:** Direct-to-camera, quick cuts, captions, screen recording of Vula directory  
-**Purpose:** Explain the problem Vula solves and give viewers a useful December funding update.
+**Format:** Direct-to-camera, quick cuts, captions, short screen recording of Vula  
+**Purpose:** Explain Vula's free public-service role and highlight current routes with clear eligibility.
 
 ## Spoken script
 
-“South African small-business owners, how many times have you found a funding opportunity online, only to click through and discover the application has closed?
+“South African small-business owners, how many times have you found a funding link online, only to click through and discover the opportunity has closed?
 
-That’s exactly the problem Vula is here to solve.
+That is the problem Vula is here to solve.
 
-Vula is a free directory bringing funding opportunities together in one place, with eligibility information and links back to the official source. We check whether the opportunity is still open, not just whether an old article is still online.
+Vula is a free directory that brings funding opportunities together, explains who may qualify, and links you to the official source. We review the listings every month, because an old article is not proof that applications are still open.
 
-A few December dates to know:
+Here are three current routes worth checking.
 
-FoodBev SETA’s first 2027/28 discretionary grant window closes today, 7 December. It’s for eligible employers in the food and beverage manufacturing sector.
+The Spaza Shop Support Fund is for qualifying South African-owned spaza shops in township and rural areas. Municipal registration is required. CIPC registration may be needed within six months if support is above R80,000.
 
-The Mozilla Foundation’s 2027/28 fellowship Letter of Intent closes at 9:59am South African time on 18 December. That’s for qualifying technology and community-led builders, not general business finance.
+The NYDA Grant Programme is for qualifying South African citizens and residents aged 18 to 35. It is grant funding, with business training, a pitch and due diligence as part of the process.
 
-And the MoveNow Social Innovation Challenge closes on 18 December. It’s for founders aged 18 to 30 working on financial inclusion, health equality or community climate resilience.
+And SEDFA’s Peo Pele Youth Fund supports registered, 100% South African-owned businesses led by entrepreneurs aged 18 to 35.
 
-These are very different opportunities, and not everyone will qualify.
+One important warning: SEDFA’s TREP page still shows conflicting R1 million and R3 million funding terms. Confirm the current package directly with SEDFA before relying on either amount.
 
-Check the eligibility and official application link before you spend time preparing an application. Vula is free to use. Find the link and start with what your business actually qualifies for.”
+Check the eligibility and official application route on Vula before you spend time applying. Vula is free to use.”
 
 ## On-screen text
 
-- “Found a funding link… and it’s expired?”
-- “Vula = free South African funding directory”
-- “FoodBev SETA: closes 7 Dec”
-- “Mozilla Fellowship: closes 18 Dec, 9:59am SAST”
-- “MoveNow: closes 18 Dec”
-- “Check eligibility. Check the official link.”
+- “Ever clicked a funding link that was already closed?”
 - “Vula is free to use”
+- “Monthly checks: opportunity + official application route”
+- “Spaza Shop Support Fund: municipal registration required”
+- “NYDA Grant: ages 18–35”
+- “Peo Pele Youth Fund: registered, 100% SA-owned youth businesses”
+- “TREP: conflicting R1m / R3m terms. Confirm with SEDFA.”
+- “Check eligibility before applying”
 
 ## Filming / editing notes
 
-- Start with a direct-to-camera hook. Do not open with a logo animation.
-- When saying “Vula is a free directory”, show the homepage and directory.
-- Show each opportunity name and deadline as a clean text overlay.
-- Do not imply the three opportunities are suitable for every business.
-- Pin a comment: “Deadlines and eligibility can change. Open the Vula listing and confirm the official funder source before applying.”
-- Keep the final CTA on screen for at least 2 seconds.
+- Start direct-to-camera. Do not open with a logo animation.
+- Show Vula's homepage and directory while explaining the free resource.
+- Use a short screen capture of the Spaza, NYDA and Peo Pele listings.
+- Display the eligibility caveat as text, not just spoken audio.
+- Keep the final Vula CTA visible for at least two seconds.
+- Do not imply that every opportunity suits every business or that funding is guaranteed.
 
-## Accuracy notes for this specific video
+## Accuracy notes for this video
 
-- FoodBev SETA's official PDF gives 7 December 2026 as the closing date. Do not say it has been extended unless a new official notice confirms that.
-- Mozilla's Letter of Intent deadline is 17 December 2026 at 11:59 PM Pacific (UTC-8), which is 18 December at 09:59 South African time. For a South African audience, use the converted deadline: 18 December 2026 at 09:59 SAST.
-- MoveNow closes 18 December 2026 at 5:00 PM UTC, which is 7:00 PM South African time.
-- These are selected examples, not a complete list of Vula opportunities.
+- Spaza Shop Support Fund eligibility and CIPC transition requirements are taken from its official eligibility page.
+- NYDA's public grant programme page describes the age criteria, lifetime grant limits, training, pitch and due diligence.
+- Peo Pele Youth Fund's official SEDFA page states R250,000 to R5 million, ages 18–35, CIPC registration and 100% South African ownership.
+- TREP's SEDFA page has conflicting terms: the “What is new” section describes up to R3 million, while the detailed package section and SEDFA homepage FAQ still show the older R1 million structure. The video deliberately does not present either figure as settled.
+- The December listings were checked on 7 December 2026. Recheck all programme pages and application routes immediately before publishing.
 
-## Source links
+## Official source links
 
-- FoodBev SETA official call: https://foodbev.co.za/wp-content/uploads/2026/11/DG-Advert-First-Funding-Window-2027-28-final.pdf
-- Mozilla Foundation official FAQ: https://www.mozillafoundation.org/en/what-we-do/grantmaking/fellowship/2027-call-for-applications/faqs/
-- MoveNow challenge details: https://opportunitiestrust.org/movenow-social-innovation-challenge-2026/
+- Vula: https://vula.co.za/
+- Spaza Shop Support Fund eligibility: https://www.spazashopfund.co.za/eligibility-criteria/
+- Spaza Shop Support Fund how to apply: https://www.spazashopfund.co.za/how-to-apply/
+- NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
+- SEDFA Peo Pele Youth Fund: https://www.sedfa.org.za/peo-pele/
+- SEDFA TREP: https://www.sedfa.org.za/trep/
+- OneSEDFA: https://www.onesedfa.org.za/en-za/register
