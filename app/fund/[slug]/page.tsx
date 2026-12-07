@@ -34,11 +34,13 @@ const STATUS_CONFIG: Record<string, { label: string; bg: string; color: string }
 const YOCO_CAPITAL_ID = '47447deb-d748-446b-8ec0-94f7f78347e4'
 
 function getDaysLeft(deadline: string): number {
-  const now = new Date()
-  now.setHours(0, 0, 0, 0)
-  const end = new Date(deadline)
-  end.setHours(0, 0, 0, 0)
-  return Math.round((end.getTime() - now.getTime()) / (1000 * 60 * 60 * 24))
+  // Compare calendar dates in South African time, not the server's timezone.
+  const today = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Africa/Johannesburg',
+  }).format(new Date())
+  const todayUtc = Date.parse(`${today}T00:00:00Z`)
+  const deadlineUtc = Date.parse(`${deadline}T00:00:00Z`)
+  return Math.round((deadlineUtc - todayUtc) / (1000 * 60 * 60 * 24))
 }
 
 export default async function FundPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -53,8 +55,10 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
   const opp = data as FundingOpportunity | null
   if (!opp) notFound()
 
-  const status = STATUS_CONFIG[opp.status] ?? STATUS_CONFIG['open']
-  const isClosed = opp.status === 'closed'
+  const daysLeft = opp.deadline ? getDaysLeft(opp.deadline) : null
+  const isDeadlinePassed = daysLeft !== null && daysLeft < 0
+  const isClosed = opp.status === 'closed' || isDeadlinePassed
+  const status = isClosed ? STATUS_CONFIG['closed'] : (STATUS_CONFIG[opp.status] ?? STATUS_CONFIG['open'])
 
   const hasApplyUrl = !!opp.apply_url
   const showSourceLink = opp.source_url && opp.apply_url && opp.source_url !== opp.apply_url
@@ -62,7 +66,6 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
   const isUnverified = (opp as FundingOpportunity & { data_verified?: boolean }).data_verified === false
 
   // Deadline display for header
-  const daysLeft = opp.deadline ? getDaysLeft(opp.deadline) : null
   const deadlineLabel =
     daysLeft === null ? null
     : daysLeft < 0    ? 'Deadline passed'
