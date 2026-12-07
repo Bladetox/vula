@@ -36,7 +36,7 @@ Check eligibility and the official link on Vula. It’s free.”
 
 - Start direct-to-camera. Do not open with a logo animation.
 - Show Vula's homepage and directory while explaining the free resource.
-- Use a short screen capture of the Spaza, NYDA and Peo Pele listings.
+- Use a short screen capture of the FoodBev, Spaza, NYDA and develoPPP listings.
 - Display the eligibility caveat as text, not just spoken audio.
 - Keep the final Vula CTA visible for at least two seconds.
 - Do not imply that every opportunity suits every business or that funding is guaranteed.
