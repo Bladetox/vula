@@ -46,7 +46,7 @@ Check the eligibility and official application link before you spend time prepar
 ## Accuracy notes for this specific video
 
 - FoodBev SETA's official PDF gives 7 December 2026 as the closing date. Do not say it has been extended unless a new official notice confirms that.
-- Mozilla's Letter of Intent deadline is 17 December 2026 at 11:59 PM Pacific (UTC-8), which is 18 December at 07:59 South African time. The spoken script uses the organiser's stated date, 17 December.
+- Mozilla's Letter of Intent deadline is 17 December 2026 at 11:59 PM Pacific (UTC-8), which is 18 December at 09:59 South African time. The spoken script uses the organiser's stated date, 17 December.
 - MoveNow closes 18 December 2026 at 5:00 PM UTC, which is 7:00 PM South African time.
 - These are selected examples, not a complete list of Vula opportunities.
 
