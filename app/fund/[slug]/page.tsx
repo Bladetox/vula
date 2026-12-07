@@ -218,6 +218,14 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
               {opp.title}
             </h1>
 
+            {opp.last_verified_at && (
+              <p style={{ fontSize: '0.75rem', color: 'var(--vula-faint)', marginBottom: '1rem' }}>
+                Last checked by Vula: {new Date(`${opp.last_verified_at}T12:00:00Z`).toLocaleDateString('en-ZA', {
+                  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Johannesburg',
+                })}
+              </p>
+            )}
+
             {/* Early CTA in header band */}
             {!isClosed && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
