@@ -10,7 +10,8 @@ export default async function HomePage() {
     .from('funding_opportunities')
     .select('*')
     .eq('published', true)
-    .neq('status', 'closed')
+    .in('status', ['open', 'ongoing', 'seasonal', 'pilot'])
+    .or(`deadline.is.null,deadline.gte.${new Date().toISOString().slice(0, 10)}`)
     .order('created_at', { ascending: false })
     .limit(3)
 
