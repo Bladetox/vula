@@ -89,13 +89,13 @@ Unpublished does not mean permanently closed. These records must not appear in t
 
 ## Database safety function
 
-Migration `20261207121744_prune_expired_funding_opportunities.sql` adds the service-role-only function:
+Migrations `20261207121744_prune_expired_funding_opportunities.sql` and `20261207122147_use_south_african_date_for_expiry_pruning.sql` add the service-role-only function and ensure its date comparison uses Africa/Johannesburg:
 
 ```sql
 select public.prune_expired_funding_opportunities();
 ```
 
-It deletes any opportunity marked closed or whose deadline is earlier than the database's current date, plus its industry and stage joins. It is not callable by public, anonymous or authenticated users.
+It deletes any opportunity marked closed or whose deadline is earlier than the current South African calendar date, plus its industry and stage joins. It is not callable by public, anonymous or authenticated users.
 
 The public website also filters expired opportunities out of every listing query and returns not-found for expired direct detail URLs, so the site does not rely only on the monthly database cleanup.
 
