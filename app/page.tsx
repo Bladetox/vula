@@ -12,9 +12,15 @@ export default async function HomePage() {
     .in('status', ['open', 'ongoing', 'seasonal', 'pilot'])
     .or(`deadline.is.null,deadline.gte.${new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Johannesburg' }).format(new Date())}`)
     .order('created_at', { ascending: false })
-    .limit(3)
 
-  const featured = (data ?? []) as FundingOpportunity[]
+  const featured = ((data ?? []) as FundingOpportunity[])
+    // Seasonal and pilot records need a dated, confirmed current window.
+    .filter((opp) =>
+      opp.status === 'open' ||
+      opp.status === 'ongoing' ||
+      ((opp.status === 'seasonal' || opp.status === 'pilot') && !!opp.deadline)
+    )
+    .slice(0, 3)
 
   return (
     <main>
