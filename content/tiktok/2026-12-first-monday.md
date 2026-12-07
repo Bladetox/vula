@@ -6,19 +6,19 @@
 
 ## Spoken script
 
-“South African small-business owners, ever clicked a funding link only to find the application closed? That is the problem Vula solves. Vula is a free directory. We check opportunities and official application links monthly, and explain who may qualify.
+“South African small-business owners, ever clicked a funding link only to find the application closed? That is the problem Vula solves. Vula is free. We check opportunities and official application links monthly, and explain who may qualify.
 
-Three routes to check.
+Today, FoodBev SETA’s 2027/28 skills grant window closes, 7 December. It is for eligible employers and public institutions in food and beverage manufacturing, not general working capital.
 
-The Spaza Shop Support Fund is for South African-owned township and rural spaza shops. Municipal registration is required. Above R80,000, CIPC registration is required within six months.
+The Spaza Shop Support Fund supports South African-owned township and rural spaza shops. Municipal registration is required. CIPC may be needed within six months for funding above R80,000.
 
 The NYDA Grant is for qualifying South African citizens and residents aged 18 to 35. It includes business training, a pitch and due diligence.
 
-SEDFA’s Peo Pele Youth Fund is for CIPC-registered, 100% South African-owned businesses led by entrepreneurs aged 18 to 35.
+And develoPPP Ventures closes 31 December. It offers €100,000 non-dilutive funding, however you need initial revenue and at least equal matching investment.
 
-One warning: SEDFA’s TREP page shows conflicting R1 million and R3 million terms. Confirm directly with SEDFA before relying on either amount.
+One caution: SEDFA’s TREP page still shows conflicting R1 million and R3 million terms. Confirm directly with SEDFA before relying on either amount.
 
-Before applying, check eligibility and the official link on Vula. It’s free to use.”
+Check eligibility and the official link on Vula. It’s free.”
 
 ## On-screen text
 
@@ -27,7 +27,8 @@ Before applying, check eligibility and the official link on Vula. It’s free to
 - “Monthly checks: opportunity + official application route”
 - “Spaza Shop Support Fund: municipal registration required”
 - “NYDA Grant: ages 18–35”
-- “Peo Pele Youth Fund: registered, 100% SA-owned youth businesses”
+- “FoodBev SETA: closes 7 Dec”
+- “develoPPP Ventures: closes 31 Dec, requires 1:1 match”
 - “TREP: conflicting R1m / R3m terms. Confirm with SEDFA.”
 - “Check eligibility before applying”
 
@@ -44,7 +45,7 @@ Before applying, check eligibility and the official link on Vula. It’s free to
 
 - Spaza Shop Support Fund eligibility and CIPC transition requirements are taken from its official eligibility page.
 - NYDA's public grant programme page describes the age criteria, lifetime grant limits, training, pitch and due diligence.
-- Peo Pele Youth Fund's official SEDFA page states R250,000 to R5 million, ages 18–35, CIPC registration and 100% South African ownership.
+- develoPPP Ventures' official call confirms the 15 November to 31 December 2026 window for South Africa, €100,000 non-dilutive capital and at least equal matching investment.
 - TREP's SEDFA page has conflicting terms: the “What is new” section describes up to R3 million, while the detailed package section and SEDFA homepage FAQ still show the older R1 million structure. The video deliberately does not present either figure as settled.
 - The December listings were checked on 7 December 2026. Recheck all programme pages and application routes immediately before publishing.
 
@@ -54,6 +55,8 @@ Before applying, check eligibility and the official link on Vula. It’s free to
 - Spaza Shop Support Fund eligibility: https://www.spazashopfund.co.za/eligibility-criteria/
 - Spaza Shop Support Fund how to apply: https://www.spazashopfund.co.za/how-to-apply/
 - NYDA Grant Programme: https://www.nyda.gov.za/Products-Services/NYDA-Grant-Programme.html
-- SEDFA Peo Pele Youth Fund: https://www.sedfa.org.za/peo-pele/
+- develoPPP Ventures official call: https://www.developpp.de/en/application/ventures/
+- develoPPP Ventures South Africa application portal: https://vc4a.com/developpp/2026-q4/
+- FoodBev SETA 2027/28 call: https://foodbev.co.za/wp-content/uploads/2026/11/DG-Advert-First-Funding-Window-2027-28-final.pdf
 - SEDFA TREP: https://www.sedfa.org.za/trep/
 - OneSEDFA: https://www.onesedfa.org.za/en-za/register
