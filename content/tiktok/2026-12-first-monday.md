@@ -6,23 +6,19 @@
 
 ## Spoken script
 
-“South African small-business owners, how many times have you found a funding link online, only to click through and discover the opportunity has closed?
+“South African small-business owners, ever clicked a funding link only to find the application closed? That is the problem Vula solves. Vula is a free directory. We check opportunities and official application links monthly, and explain who may qualify.
 
-That is the problem Vula is here to solve.
+Three routes to check.
 
-Vula is a free directory that brings funding opportunities together, explains who may qualify, and links you to the official source. We review the listings every month, because an old article is not proof that applications are still open.
+The Spaza Shop Support Fund is for South African-owned township and rural spaza shops. Municipal registration is required. Above R80,000, CIPC registration is required within six months.
 
-Here are three current routes worth checking.
+The NYDA Grant is for qualifying South African citizens and residents aged 18 to 35. It includes business training, a pitch and due diligence.
 
-The Spaza Shop Support Fund is for qualifying South African-owned spaza shops in township and rural areas. Municipal registration is required. CIPC registration may be needed within six months if support is above R80,000.
+SEDFA’s Peo Pele Youth Fund is for CIPC-registered, 100% South African-owned businesses led by entrepreneurs aged 18 to 35.
 
-The NYDA Grant Programme is for qualifying South African citizens and residents aged 18 to 35. It is grant funding, with business training, a pitch and due diligence as part of the process.
+One warning: SEDFA’s TREP page shows conflicting R1 million and R3 million terms. Confirm directly with SEDFA before relying on either amount.
 
-And SEDFA’s Peo Pele Youth Fund supports registered, 100% South African-owned businesses led by entrepreneurs aged 18 to 35.
-
-One important warning: SEDFA’s TREP page still shows conflicting R1 million and R3 million funding terms. Confirm the current package directly with SEDFA before relying on either amount.
-
-Check the eligibility and official application route on Vula before you spend time applying. Vula is free to use.”
+Before applying, check eligibility and the official link on Vula. It’s free to use.”
 
 ## On-screen text
 
