@@ -81,7 +81,11 @@ export default async function DirectoryPage({
   const { data: oppsData } = await query
   const { data: indsData } = await supabase.from('industries').select('slug, name').order('name')
 
-  const opportunities = (oppsData ?? []) as FundingOpportunity[]
+  const opportunities = ((oppsData ?? []) as FundingOpportunity[]).filter((opp) =>
+    opp.status === 'open' ||
+    opp.status === 'ongoing' ||
+    ((opp.status === 'seasonal' || opp.status === 'pilot') && !!opp.deadline)
+  )
   const industries = (indsData ?? []) as Industry[]
 
   return renderPage(params, opportunities, industries)
