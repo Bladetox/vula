@@ -14,6 +14,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     .from('funding_opportunities')
     .select('title, description')
     .eq('id', id)
+    .eq('published', true)
+    .eq('data_verified', true)
     .single()
   const opp = data as Pick<FundingOpportunity, 'title' | 'description'> | null
   if (!opp) return { title: 'Not found' }
