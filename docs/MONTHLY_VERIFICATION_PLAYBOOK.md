@@ -84,7 +84,19 @@ Important current examples:
 - NYDA's public grant page does not state a universal CIPC requirement for every applicant type. Explain the public criteria and tell applicants to confirm entity requirements for their grant tier.
 - Peo Pele Youth Fund, Youth Challenge Fund and SEDFA direct lending list CIPC registration requirements.
 
-### 6. Monthly database fields
+### 6. Research discrepancies and conflicting official information
+
+When Vula finds inconsistent information across official programme sources, disclose it on the opportunity detail page. Do not silently select the larger amount, newer-looking figure or most favourable eligibility interpretation.
+
+Use the database field `research_conflict_note` for a concise, plain-language notice. State what conflicts, identify the official sources or sections where possible, explain which details are affected, and tell applicants to check the official programme website and confirm directly with the administering organisation before relying on the information. Link the official source from the notice. Keep the note until the funder resolves the discrepancy, then update or clear it during verification.
+
+Suggested public wording:
+
+> Research has found inconsistencies between information published by official sources. Please check the official programme website for the latest information and confirm the current requirements directly with the administering organisation before applying.
+
+Do not treat a disclaimer as permission to publish a broken or unverified application route. If the conflict prevents Vula from confirming that the programme is currently accepting applications, unpublish the opportunity until resolved.
+
+### 7. Monthly database fields
 
 Each opportunity should have:
 - `last_verified_at`: the date Vula checked the programme details and official application route.
@@ -94,9 +106,20 @@ Each opportunity should have:
 
 `updated_at` is not a substitute for `last_verified_at`.
 
-The website only displays published, data-verified opportunities. The card and detail page show the last verified date.
+The website only displays published, data-verified opportunities. The card and detail page show the last verified date. The detail page displays `research_conflict_note` whenever it is populated.
 
-### 7. December 2026 official-source findings
+### Repository and Supabase migration sync
+
+The Git repository is the source of truth for schema changes. Do not make production schema changes directly in the Supabase SQL editor. Add a versioned SQL migration to `supabase/migrations/`, review it, and merge it to `main`. The GitHub Actions workflow `.github/workflows/supabase-migrations.yml` applies committed migrations to the linked production project after migration changes reach `main`.
+
+Configure these GitHub Actions repository secrets before relying on automatic deployment:
+- `SUPABASE_ACCESS_TOKEN`: a Supabase personal access token with access to the Vula project.
+- `SUPABASE_DB_PASSWORD`: the Vula database password.
+- `SUPABASE_PROJECT_ID`: `cafryjzkjrhvftklalas`.
+
+After every migration deployment, verify the Supabase migration history against the migration filenames in the repository. A successful GitHub commit alone does not prove that the remote database has applied the migration. Do not claim the two are synced until the migration version and resulting schema have been checked.
+
+### 8. December 2026 official-source findings
 
 **SEDFA / OneSEDFA**
 - SEDFA is the national entry point for direct and wholesale MSME finance and business support.
@@ -171,7 +194,7 @@ The website only displays published, data-verified opportunities. The card and d
 - DSBD's current BISP page states that applications are closed. Do not show BISP as open until a new call and deadline are officially announced.
 - Construction Fund and expired Asset Assist, MerSETA, SAMRO and other closed calls are deleted from the public database rather than retained as closed listings.
 
-### 8. Monthly publishing checklist
+### 9. Monthly publishing checklist
 
 - [ ] Every published record was reviewed against an official source.
 - [ ] Every application route was opened and checked.
@@ -180,6 +203,8 @@ The website only displays published, data-verified opportunities. The card and d
 - [ ] Seasonal programmes without a confirmed current intake are unpublished.
 - [ ] Unverified records are unpublished.
 - [ ] Amounts and funding types are labelled accurately.
+- [ ] Any unresolved official-source conflict is disclosed using `research_conflict_note`.
+- [ ] Repo migration files and the linked Supabase migration history are in sync.
 - [ ] Informal/sole-proprietor eligibility is specific and stage-based.
 - [ ] Last verified and next review dates are populated.
 - [ ] TikTok copy includes only currently actionable opportunities and is short enough for the platform.

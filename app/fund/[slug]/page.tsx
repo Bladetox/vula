@@ -6,6 +6,7 @@ import type { FundingOpportunity } from '@/lib/types'
 import NextSlotCard from '@/components/NextSlotCard'
 import YocoWaitlistBanner from '@/components/YocoWaitlistBanner'
 import UnverifiedBanner from '@/components/UnverifiedBanner'
+import ResearchConflictNotice from '@/components/ResearchConflictNotice'
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug: id } = await params
@@ -127,6 +128,7 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
         {/* Banners */}
         {isYocoCapital && <YocoWaitlistBanner />}
         {isUnverified && <UnverifiedBanner sourceUrl={opp.source_url} />}
+        {opp.research_conflict_note && <ResearchConflictNotice note={opp.research_conflict_note} sourceUrl={opp.source_url} />}
 
         <article
           style={{

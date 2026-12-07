@@ -36,6 +36,7 @@ export type FundingOpportunity = {
   data_verified?: boolean
   last_verified_at?: string | null
   next_review_at?: string | null
+  research_conflict_note?: string | null
 }
 
 export type Industry = {
