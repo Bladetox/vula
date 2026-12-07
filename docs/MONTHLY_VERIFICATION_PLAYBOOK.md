@@ -53,7 +53,7 @@ When an application closing date has passed:
 
 The website must also guard against stale links between monthly reviews: expired records must be excluded from every public listing query, and an old direct detail URL must return not-found.
 
-The database function `public.prune_expired_funding_opportunities()` removes records whose status is closed or whose deadline is earlier than the current database date, including their industry and stage joins. Run it as an authorised service-role/admin operation during the monthly review, and after any urgent deadline cleanup. It is not exposed to public/anonymous/authenticated users.
+The database function `public.prune_expired_funding_opportunities()` removes records whose status is closed or whose deadline is earlier than the current South African calendar date, including their industry and stage joins. Run it as an authorised service-role/admin operation during the monthly review, and after any urgent deadline cleanup. It is not exposed to public/anonymous/authenticated users.
 
 ### 4. Application link protocol
 
