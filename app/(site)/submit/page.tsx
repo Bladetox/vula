@@ -1,14 +1,28 @@
 import { submitOpportunity } from './actions'
 
-export default function SubmitPage() {
+const ERRORS: Record<string, string> = {
+  missing: 'Please fill in the name, funder, description, a valid application link and your email.',
+  save: 'We could not save your submission just now. Please try again in a minute.',
+}
+
+export default async function SubmitPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  const { error } = await searchParams
+  const errorMessage = error ? ERRORS[error] : undefined
+
   return (
     <main className="mx-auto max-w-2xl px-4 py-10">
       <div className="mb-8">
         <h1 className="text-3xl font-bold tracking-tight">Submit an opportunity</h1>
         <p className="mt-2 text-sm text-gray-600">
-          Share a funding opportunity for review. Submissions are saved as pending so you can verify them in Supabase before publishing.
+          Share a funding opportunity for review. Every submission is checked against the official source before it is published.
         </p>
       </div>
+
+      {errorMessage && (
+        <p role="alert" className="mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+          {errorMessage}
+        </p>
+      )}
 
       <form action={submitOpportunity} className="space-y-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
         <div className="grid gap-5 sm:grid-cols-2">

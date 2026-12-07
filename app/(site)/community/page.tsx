@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/lib/supabase/client'
 
 const SECTORS = [
@@ -85,23 +86,25 @@ export default function CommunityPage() {
     e.preventDefault()
     setSubmitStatus('submitting')
     const supabase = createClient()
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { error } = await (supabase as any)
-      .from('submissions')
-      .insert([{
-        title: submitForm.title,
-        funder: submitForm.funder,
-        description: submitForm.description,
-        amount_range: submitForm.amount_range || null,
-        eligibility: submitForm.eligibility || null,
-        apply_url: submitForm.apply_url || null,
-        official_source_url: submitForm.official_source_url || null,
-        submitted_by_email: submitForm.submitted_by_email || null,
-        sector_tags: submitForm.sector_tags,
-        status: 'pending',
-        reviewer_notes: null,
-        reviewed_at: null,
-      }])
+    const applyUrl = submitForm.apply_url.trim() || null
+    const sourceUrl = submitForm.official_source_url.trim() || applyUrl
+    if (!sourceUrl) {
+      setSubmitStatus('error')
+      return
+    }
+    const eligibility = submitForm.eligibility.trim()
+    // The hand-written Database type predates this table's columns, so insert untyped.
+    const { error } = await (supabase as unknown as SupabaseClient).from('submissions').insert([{
+      title: submitForm.title.trim(),
+      funder: submitForm.funder.trim(),
+      description: submitForm.description.trim(),
+      amount_label: submitForm.amount_range.trim() || null,
+      apply_url: applyUrl,
+      source_url: sourceUrl,
+      submitter_email: submitForm.submitted_by_email.trim() || null,
+      industry_slugs: submitForm.sector_tags,
+      submitter_notes: eligibility ? `Eligibility: ${eligibility}` : null,
+    }])
     setSubmitStatus(error ? 'error' : 'success')
   }
 
@@ -379,7 +382,7 @@ export default function CommunityPage() {
               <TextareaField label="Brief description" name="description" value={submitForm.description} onChange={handleSubmitChange} required />
               <TextareaField label="Eligibility criteria" name="eligibility" value={submitForm.eligibility} onChange={handleSubmitChange} />
               <Field label="Application URL" name="apply_url" type="url" value={submitForm.apply_url} onChange={handleSubmitChange} />
-              <Field label="Official source URL" name="official_source_url" type="url" value={submitForm.official_source_url} onChange={handleSubmitChange} />
+              <Field label="Official source URL (the funder's own page)" name="official_source_url" type="url" value={submitForm.official_source_url} onChange={handleSubmitChange} required={!submitForm.apply_url} />
               <Field label="Your email (optional, for follow-up only)" name="submitted_by_email" type="email" value={submitForm.submitted_by_email} onChange={handleSubmitChange} />
 
               <div>

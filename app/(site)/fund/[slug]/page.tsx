@@ -237,6 +237,7 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
                   <>
                     <a
                       href={opp.apply_url!}
+                      data-track="apply"
                       target="_blank"
                       rel="noopener noreferrer"
                       style={{
@@ -262,6 +263,7 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
                     {showSourceLink && (
                       <a
                         href={opp.source_url!}
+                        data-track="source"
                         target="_blank"
                         rel="noopener noreferrer"
                         style={{
@@ -478,6 +480,7 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
                 {hasApplyUrl ? (
                   <a
                     href={opp.apply_url!}
+                    data-track="apply"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
@@ -586,6 +589,7 @@ function NoPortalBlock({ sourceUrl }: { sourceUrl: string | null }) {
       {sourceUrl && (
         <a
           href={sourceUrl}
+          data-track="source"
           target="_blank"
           rel="noopener noreferrer"
           style={{
@@ -652,6 +656,7 @@ function ClosedState({ sourceUrl }: { sourceUrl: string | null }) {
         {sourceUrl && (
           <a
             href={sourceUrl}
+            data-track="source"
             target="_blank"
             rel="noopener noreferrer"
             style={{

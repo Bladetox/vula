@@ -76,27 +76,36 @@ export interface Database {
           id: string
           title: string
           funder: string
-          amount_range: string | null
           description: string
-          eligibility: string | null
+          amount_label: string | null
+          funding_type: string | null
+          deadline: string | null
           apply_url: string | null
-          source_url: string | null
-          sector_tags: string[]
-          status: string
-          submitted_by_email: string | null
-          reviewer_notes: string | null
-          created_at: string
+          source_url: string
+          industry_slugs: string[] | null
+          submitter_name: string | null
+          submitter_email: string | null
+          submitter_notes: string | null
+          status: string | null
+          admin_notes: string | null
+          submitted_at: string | null
           reviewed_at: string | null
         }
-        Insert: Omit<
-          Database['public']['Tables']['submissions']['Row'],
-          'id' | 'created_at' | 'status' | 'reviewer_notes' | 'reviewed_at'
-        > & {
+        Insert: {
           id?: string
-          created_at?: string
-          status?: string
-          reviewer_notes?: string | null
-          reviewed_at?: string | null
+          title: string
+          funder: string
+          description: string
+          amount_label?: string | null
+          funding_type?: string | null
+          deadline?: string | null
+          apply_url?: string | null
+          source_url: string
+          industry_slugs?: string[] | null
+          submitter_name?: string | null
+          submitter_email?: string | null
+          submitter_notes?: string | null
+          status?: string | null
         }
         Update: Partial<Database['public']['Tables']['submissions']['Insert']>
       }
