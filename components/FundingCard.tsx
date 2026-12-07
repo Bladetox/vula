@@ -59,6 +59,12 @@ export function FundingCard({ opportunity: opp }: { opportunity: FundingOpportun
     ? STAGE_LABEL[opp.business_stage] ?? null
     : null
 
+  const lastVerifiedLabel = opp.last_verified_at
+    ? new Date(`${opp.last_verified_at}T12:00:00Z`).toLocaleDateString('en-ZA', {
+        day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Africa/Johannesburg',
+      })
+    : null
+
   const amountDisplay = opp.amount_label
     ? opp.amount_label
     : opp.amount_max
@@ -169,6 +175,12 @@ export function FundingCard({ opportunity: opp }: { opportunity: FundingOpportun
       >
         {opp.description}
       </p>
+
+      {lastVerifiedLabel && (
+        <p style={{ fontSize: '0.6875rem', color: 'var(--vula-faint)' }}>
+          Last checked by Vula: {lastVerifiedLabel}
+        </p>
+      )}
 
       {/* Single fit badge */}
       {badge && (

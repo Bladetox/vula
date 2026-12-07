@@ -14,6 +14,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     .from('funding_opportunities')
     .select('title, description')
     .eq('id', id)
+    .eq('published', true)
+    .eq('data_verified', true)
     .single()
   const opp = data as Pick<FundingOpportunity, 'title' | 'description'> | null
   if (!opp) return { title: 'Not found' }
@@ -34,11 +36,13 @@ const STATUS_CONFIG: Record<string, { label: string; bg: string; color: string }
 const YOCO_CAPITAL_ID = '47447deb-d748-446b-8ec0-94f7f78347e4'
 
 function getDaysLeft(deadline: string): number {
-  const now = new Date()
-  now.setHours(0, 0, 0, 0)
-  const end = new Date(deadline)
-  end.setHours(0, 0, 0, 0)
-  return Math.round((end.getTime() - now.getTime()) / (1000 * 60 * 60 * 24))
+  // Compare calendar dates in South African time, not the server's timezone.
+  const today = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Africa/Johannesburg',
+  }).format(new Date())
+  const todayUtc = Date.parse(`${today}T00:00:00Z`)
+  const deadlineUtc = Date.parse(`${deadline}T00:00:00Z`)
+  return Math.round((deadlineUtc - todayUtc) / (1000 * 60 * 60 * 24))
 }
 
 export default async function FundPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -48,13 +52,19 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
     .from('funding_opportunities')
     .select('*')
     .eq('id', id)
+    .eq('published', true)
+    .eq('data_verified', true)
     .single()
 
   const opp = data as FundingOpportunity | null
   if (!opp) notFound()
 
+  const daysLeft = opp.deadline ? getDaysLeft(opp.deadline) : null
+  const isDeadlinePassed = daysLeft !== null && daysLeft < 0
+  // Vula does not keep expired opportunities online, even when an old URL is opened directly.
+  if (opp.status === 'closed' || isDeadlinePassed) notFound()
+  const isClosed = false
   const status = STATUS_CONFIG[opp.status] ?? STATUS_CONFIG['open']
-  const isClosed = opp.status === 'closed'
 
   const hasApplyUrl = !!opp.apply_url
   const showSourceLink = opp.source_url && opp.apply_url && opp.source_url !== opp.apply_url
@@ -62,7 +72,6 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
   const isUnverified = (opp as FundingOpportunity & { data_verified?: boolean }).data_verified === false
 
   // Deadline display for header
-  const daysLeft = opp.deadline ? getDaysLeft(opp.deadline) : null
   const deadlineLabel =
     daysLeft === null ? null
     : daysLeft < 0    ? 'Deadline passed'
@@ -210,6 +219,14 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
             >
               {opp.title}
             </h1>
+
+            {opp.last_verified_at && (
+              <p style={{ fontSize: '0.75rem', color: 'var(--vula-faint)', marginBottom: '1rem' }}>
+                Last checked by Vula: {new Date(`${opp.last_verified_at}T12:00:00Z`).toLocaleDateString('en-ZA', {
+                  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Johannesburg',
+                })}
+              </p>
+            )}
 
             {/* Early CTA in header band */}
             {!isClosed && (

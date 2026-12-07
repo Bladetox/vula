@@ -161,7 +161,9 @@ export default async function FindPage({
     .from('funding_opportunities')
     .select('*')
     .eq('published', true)
-    .neq('status', 'closed')
+    .eq('data_verified', true)
+    .in('status', ['open', 'ongoing', 'seasonal', 'pilot'])
+    .or(`deadline.is.null,deadline.gte.${new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Johannesburg' }).format(new Date())}`)
     .order('title')
 
   if (stage && stage !== 'any') {
@@ -195,7 +197,11 @@ export default async function FindPage({
   }
 
   const { data } = await query
-  const opportunities = (data ?? []) as FundingOpportunity[]
+  const opportunities = ((data ?? []) as FundingOpportunity[]).filter((opp) =>
+    opp.status === 'open' ||
+    opp.status === 'ongoing' ||
+    ((opp.status === 'seasonal' || opp.status === 'pilot') && !!opp.deadline)
+  )
 
   return renderResults(params, stage, opportunities)
 }

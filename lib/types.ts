@@ -32,6 +32,10 @@ export type FundingOpportunity = {
   deadline: string | null
   created_at: string
   updated_at: string
+  requires_trading_history?: boolean
+  data_verified?: boolean
+  last_verified_at?: string | null
+  next_review_at?: string | null
 }
 
 export type Industry = {

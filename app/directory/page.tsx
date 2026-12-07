@@ -57,7 +57,9 @@ export default async function DirectoryPage({
     .from('funding_opportunities')
     .select('*')
     .eq('published', true)
-    .neq('status', 'closed')
+    .eq('data_verified', true)
+    .in('status', ['open', 'ongoing', 'seasonal', 'pilot'])
+    .or(`deadline.is.null,deadline.gte.${new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Johannesburg' }).format(new Date())}`)
     .order('title')
 
   if (opportunityIds !== null) {
@@ -80,7 +82,11 @@ export default async function DirectoryPage({
   const { data: oppsData } = await query
   const { data: indsData } = await supabase.from('industries').select('slug, name').order('name')
 
-  const opportunities = (oppsData ?? []) as FundingOpportunity[]
+  const opportunities = ((oppsData ?? []) as FundingOpportunity[]).filter((opp) =>
+    opp.status === 'open' ||
+    opp.status === 'ongoing' ||
+    ((opp.status === 'seasonal' || opp.status === 'pilot') && !!opp.deadline)
+  )
   const industries = (indsData ?? []) as Industry[]
 
   return renderPage(params, opportunities, industries)

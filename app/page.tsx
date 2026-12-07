@@ -2,7 +2,6 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import type { FundingOpportunity } from '@/lib/types'
 import { VulaMark } from '@/components/VulaMark'
-import { SamroSpotlightCard } from '@/components/SamroSpotlightCard'
 
 export default async function HomePage() {
   const supabase = await createClient()
@@ -10,11 +9,19 @@ export default async function HomePage() {
     .from('funding_opportunities')
     .select('*')
     .eq('published', true)
-    .neq('status', 'closed')
+    .eq('data_verified', true)
+    .in('status', ['open', 'ongoing', 'seasonal', 'pilot'])
+    .or(`deadline.is.null,deadline.gte.${new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Johannesburg' }).format(new Date())}`)
     .order('created_at', { ascending: false })
-    .limit(3)
 
-  const featured = (data ?? []) as FundingOpportunity[]
+  const featured = ((data ?? []) as FundingOpportunity[])
+    // Seasonal and pilot records need a dated, confirmed current window.
+    .filter((opp) =>
+      opp.status === 'open' ||
+      opp.status === 'ongoing' ||
+      ((opp.status === 'seasonal' || opp.status === 'pilot') && !!opp.deadline)
+    )
+    .slice(0, 3)
 
   return (
     <main>
@@ -88,8 +95,9 @@ export default async function HomePage() {
               maxWidth: '46ch',
             }}
           >
-            Vula surfaces verified grants, loans, and support programmes.
-            Registered, informal, or just starting out.
+            Free to use. Vula brings scattered funding opportunities together,
+            explains who may qualify, and links you to the official source.
+            We review the directory monthly and flag details that need confirmation.
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.625rem' }}>
@@ -141,9 +149,6 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* ── SAMRO spotlight ──────────────────────────────────────────── */}
-      <SamroSpotlightCard />
 
       {/* Divider */}
       <div style={{ maxWidth: '56rem', margin: '0 auto', padding: '0 1.25rem' }}>
