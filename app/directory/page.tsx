@@ -57,6 +57,7 @@ export default async function DirectoryPage({
     .from('funding_opportunities')
     .select('*')
     .eq('published', true)
+    .eq('data_verified', true)
     .in('status', ['open', 'ongoing', 'seasonal', 'pilot'])
     .or(`deadline.is.null,deadline.gte.${new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Johannesburg' }).format(new Date())}`)
     .order('title')
