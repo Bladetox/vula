@@ -53,6 +53,8 @@ When an application closing date has passed:
 
 The website must also guard against stale links between monthly reviews: expired records must be excluded from every public listing query, and an old direct detail URL must return not-found.
 
+The database function `public.prune_expired_funding_opportunities()` removes records whose status is closed or whose deadline is earlier than the current database date, including their industry and stage joins. Run it as an authorised service-role/admin operation during the monthly review, and after any urgent deadline cleanup. It is not exposed to public/anonymous/authenticated users.
+
 ### 4. Application link protocol
 
 For every published opportunity:
@@ -141,6 +143,16 @@ The website only displays published, data-verified opportunities. The card and d
 - Applicants must be registered tourism businesses/SMMEs or eligible public/industry bodies in the Western Cape, have at least two years of operation, be tax compliant and meet co-funding requirements where applicable.
 - The current application portal is https://wcgfunding.westerncape.gov.za/landing.
 
+**FoodBev SETA**
+- The first 2027/28 discretionary grant window opened 9 November and closes 7 December 2026.
+- Eligible applicants include levy-paying and non-levy-paying employers in food and beverage manufacturing, public TVET/CET colleges, public universities and universities of technology.
+- This is skills-development funding with grant amounts per learner and intervention, not general working capital. Applications are submitted through SIMS or the manual route in the official call PDF.
+
+**develoPPP Ventures**
+- The current Q4 2026 call includes South Africa and closes 31 December 2026.
+- It offers €100,000 non-dilutive capital for innovative, revenue-generating start-ups with measurable development impact, but requires at least equal matching investment by disbursement.
+- Applicants need proof of concept, initial revenue, at least one annual financial statement, a viable financial plan and local registration by contract conclusion. This is not pre-revenue idea-stage funding.
+
 **IDC**
 - IDC's current funding hub states a project funding range of R1 million to R1 billion.
 - Funding is sector-specific and generally repayable or structured finance, not a universal grant.
@@ -154,6 +166,10 @@ The website only displays published, data-verified opportunities. The card and d
 **SPII**
 - The dtic's Support Programme for Industrial Innovation has a Product Process Development grant up to R2 million and a Matching Scheme grant up to R5 million, with grant percentages depending on ownership and applicant category.
 - It is for qualifying technology/product/process development, not ordinary working capital.
+
+**BISP and closed programmes**
+- DSBD's current BISP page states that applications are closed. Do not show BISP as open until a new call and deadline are officially announced.
+- Construction Fund and expired Asset Assist, MerSETA, SAMRO and other closed calls are deleted from the public database rather than retained as closed listings.
 
 ### 8. Monthly publishing checklist
 
