@@ -88,8 +88,9 @@ export default async function HomePage() {
               maxWidth: '46ch',
             }}
           >
-            Vula surfaces verified grants, loans, and support programmes.
-            Registered, informal, or just starting out.
+            Free to use. Vula brings scattered funding opportunities together,
+            explains who may qualify, and links you to the official source.
+            We review the directory monthly and flag details that need confirmation.
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.625rem' }}>
