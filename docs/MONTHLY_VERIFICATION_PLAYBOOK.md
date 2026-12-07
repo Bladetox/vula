@@ -113,6 +113,7 @@ The 7 December 2026 check surfaced examples of why the process matters:
 - FoodBev SETA's official 2027/28 discretionary grant PDF states that the first window closes on 7 December 2026. It should be treated as closing today, not as a later December opportunity unless a new official extension is published.
 - SEDFA's current TREP page displays a headline ceiling of R3 million, while the detailed financial-support section still contains an older R1 million / R100,000 grant description. Do not publish one number as settled until SEDFA clarifies which terms govern the current intake.
 - SEDFA's homepage says new applications start on OneSEDFA. Old MSME Portal links are for applications lodged before the move. Check that each listing routes applicants to the correct current portal.
+- Absa's official AYEF page says the 2026 application cycle closed on 31 October 2026. The published Vula row must therefore be closed until Absa announces a new cycle.
 - develoPPP Ventures lists a 15 November–31 December 2026 call including South Africa. It requires initial revenue, a scalable impact-oriented model, and matching capital. It is not a general grant for every small business.
 - Mozilla Foundation's 2027/28 fellowship Letter of Intent deadline is 17 December 2026 at 11:59 PM Pacific. This is a fellowship for qualifying technology and community-led builders, not ordinary SME working capital.
 - MoveNow closes 18 December 2026 at 5:00 PM UTC. It is for founders aged 18–30 working in specified social innovation themes, not a general-purpose business grant.
