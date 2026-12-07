@@ -339,12 +339,13 @@ export default async function HomePage() {
                 <div
                   style={{
                     display: 'flex',
+                    flexWrap: 'wrap',
                     alignItems: 'flex-start',
                     justifyContent: 'space-between',
                     gap: '0.75rem',
                   }}
                 >
-                  <div style={{ minWidth: 0 }}>
+                  <div style={{ minWidth: 0, flex: '1 1 12rem' }}>
                     <p
                       style={{
                         fontSize: '0.75rem',
@@ -369,14 +370,15 @@ export default async function HomePage() {
                   {(opp.amount_label || opp.amount_max || opp.amount_min) && (
                     <span
                       style={{
-                        flexShrink: 0,
+                        maxWidth: '100%',
                         fontSize: '0.75rem',
                         fontWeight: 700,
                         color: 'var(--vula-green)',
                         background: 'var(--vula-green-subtle)',
                         padding: '0.25rem 0.75rem',
                         borderRadius: '999px',
-                        whiteSpace: 'nowrap',
+                        overflowWrap: 'anywhere',
+                        lineHeight: 1.4,
                       }}
                     >
                       {opp.amount_label
