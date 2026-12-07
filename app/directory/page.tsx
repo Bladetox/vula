@@ -58,7 +58,7 @@ export default async function DirectoryPage({
     .select('*')
     .eq('published', true)
     .in('status', ['open', 'ongoing', 'seasonal', 'pilot'])
-    .or(`deadline.is.null,deadline.gte.${new Date().toISOString().slice(0, 10)}`)
+    .or(`deadline.is.null,deadline.gte.${new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Johannesburg' }).format(new Date())}`)
     .order('title')
 
   if (opportunityIds !== null) {
